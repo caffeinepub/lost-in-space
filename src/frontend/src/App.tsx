@@ -1,4 +1,4 @@
-import { ApplyModal } from "@/components/ApplyModal";
+import AdminDashboard from "@/components/AdminDashboard";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRight,
@@ -11,7 +11,16 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { SiDiscord, SiInstagram } from "react-icons/si";
+import { SiInstagram, SiLinkedin } from "react-icons/si";
+
+// ─────────────────────────────────────────────
+// Google Form URL
+// ─────────────────────────────────────────────
+const GOOGLE_FORM_URL = "https://forms.gle/yuUSuB4YsQtr4FEc9";
+
+function openApplyForm() {
+  window.open(GOOGLE_FORM_URL, "_blank", "noopener,noreferrer");
+}
 
 // ─────────────────────────────────────────────
 // Nav link helper
@@ -26,7 +35,7 @@ function scrollToSection(id: string) {
 // ─────────────────────────────────────────────
 // Sticky Navigation
 // ─────────────────────────────────────────────
-function Navigation({ onApplyClick }: { onApplyClick: () => void }) {
+function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -92,13 +101,15 @@ function Navigation({ onApplyClick }: { onApplyClick: () => void }) {
         </ul>
 
         {/* Desktop CTA */}
-        <button
-          type="button"
-          onClick={onApplyClick}
+        <a
+          href={GOOGLE_FORM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-ocid="nav.apply.link"
           className="hidden rounded-full border border-primary/40 bg-primary/10 px-5 py-2 text-sm font-medium text-primary transition-all hover:bg-primary/20 hover:shadow-glow-primary-sm md:inline-flex"
         >
           Apply
-        </button>
+        </a>
 
         {/* Mobile menu toggle */}
         <button
@@ -136,16 +147,16 @@ function Navigation({ onApplyClick }: { onApplyClick: () => void }) {
               </li>
             ))}
             <li className="pt-2">
-              <button
-                type="button"
-                onClick={() => {
-                  onApplyClick();
-                  setMobileOpen(false);
-                }}
-                className="w-full rounded-full border border-primary/40 bg-primary/10 py-2 text-sm font-medium text-primary hover:bg-primary/20"
+              <a
+                href={GOOGLE_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-ocid="nav.mobile.apply.link"
+                onClick={() => setMobileOpen(false)}
+                className="block w-full rounded-full border border-primary/40 bg-primary/10 py-2 text-center text-sm font-medium text-primary hover:bg-primary/20"
               >
                 Apply
-              </button>
+              </a>
             </li>
           </ul>
         </div>
@@ -157,7 +168,7 @@ function Navigation({ onApplyClick }: { onApplyClick: () => void }) {
 // ─────────────────────────────────────────────
 // Hero Section
 // ─────────────────────────────────────────────
-function HeroSection({ onApplyClick }: { onApplyClick: () => void }) {
+function HeroSection() {
   return (
     <section
       id="hero"
@@ -195,7 +206,7 @@ function HeroSection({ onApplyClick }: { onApplyClick: () => void }) {
         {/* CTAs */}
         <div className="animate-fade-in-up-delay-4 mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
           <Button
-            onClick={onApplyClick}
+            onClick={openApplyForm}
             data-ocid="hero.join_circle.primary_button"
             className="animate-pulse-glow group rounded-full bg-primary px-7 py-3 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-glow-primary"
           >
@@ -307,7 +318,7 @@ function AboutSection() {
 // ─────────────────────────────────────────────
 // Research Paper Circle Section
 // ─────────────────────────────────────────────
-function ResearchCircleSection({ onApplyClick }: { onApplyClick: () => void }) {
+function ResearchCircleSection() {
   const bulletPoints = [
     { text: "Read real research papers from scientific journals", num: "01" },
     { text: "Discuss ideas openly in a supportive environment", num: "02" },
@@ -358,7 +369,7 @@ function ResearchCircleSection({ onApplyClick }: { onApplyClick: () => void }) {
         {/* CTA */}
         <div className="mt-12 text-center">
           <Button
-            onClick={onApplyClick}
+            onClick={openApplyForm}
             data-ocid="research_circle.apply.button"
             className="rounded-full bg-primary px-8 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 hover:shadow-glow-primary"
           >
@@ -538,7 +549,7 @@ function ValuesSection() {
 // ─────────────────────────────────────────────
 // Community / Join Section
 // ─────────────────────────────────────────────
-function JoinSection({ onApplyClick }: { onApplyClick: () => void }) {
+function JoinSection() {
   return (
     <section id="join" className="relative py-24 md:py-32">
       {/* Background atmosphere */}
@@ -566,7 +577,7 @@ function JoinSection({ onApplyClick }: { onApplyClick: () => void }) {
 
         {/* Primary CTA */}
         <Button
-          onClick={onApplyClick}
+          onClick={openApplyForm}
           data-ocid="join.apply.primary_button"
           className="mt-10 rounded-full bg-primary px-10 py-4 text-base font-semibold text-primary-foreground hover:bg-primary/90 hover:shadow-glow-primary"
         >
@@ -579,24 +590,28 @@ function JoinSection({ onApplyClick }: { onApplyClick: () => void }) {
             Follow Lost in Space for updates
           </p>
           <div className="flex items-center justify-center gap-5">
-            <button
-              type="button"
+            <a
+              href="https://www.instagram.com/lostinspaceorg/"
+              target="_blank"
+              rel="noopener noreferrer"
               data-ocid="join.instagram.link"
               aria-label="Lost in Space on Instagram"
               className="flex items-center gap-2.5 rounded-xl border border-border/60 bg-card/60 px-5 py-3 text-sm font-medium text-muted-foreground transition-all hover:border-primary/40 hover:bg-primary/10 hover:text-foreground"
             >
               <SiInstagram className="h-4 w-4" />
               Instagram
-            </button>
-            <button
-              type="button"
-              data-ocid="join.discord.link"
-              aria-label="Lost in Space on Discord"
+            </a>
+            <a
+              href="https://www.linkedin.com/company/lostinspaceorg"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-ocid="join.linkedin.link"
+              aria-label="Lost in Space on LinkedIn"
               className="flex items-center gap-2.5 rounded-xl border border-border/60 bg-card/60 px-5 py-3 text-sm font-medium text-muted-foreground transition-all hover:border-primary/40 hover:bg-primary/10 hover:text-foreground"
             >
-              <SiDiscord className="h-4 w-4" />
-              Discord
-            </button>
+              <SiLinkedin className="h-4 w-4" />
+              LinkedIn
+            </a>
           </div>
         </div>
       </div>
@@ -607,7 +622,7 @@ function JoinSection({ onApplyClick }: { onApplyClick: () => void }) {
 // ─────────────────────────────────────────────
 // Footer
 // ─────────────────────────────────────────────
-function Footer({ onApplyClick }: { onApplyClick: () => void }) {
+function Footer() {
   const year = new Date().getFullYear();
   const hostname =
     typeof window !== "undefined" ? window.location.hostname : "";
@@ -622,7 +637,7 @@ function Footer({ onApplyClick }: { onApplyClick: () => void }) {
       id: "research-circle",
       ocid: "footer.research_circle.link",
     },
-    { label: "Apply", action: onApplyClick, ocid: "footer.apply.link" },
+    { label: "Apply", action: openApplyForm, ocid: "footer.apply.link" },
     { label: "Contact", id: "join", ocid: "footer.contact.link" },
   ];
 
@@ -679,22 +694,26 @@ function Footer({ onApplyClick }: { onApplyClick: () => void }) {
               Follow
             </p>
             <div className="flex gap-3">
-              <button
-                type="button"
+              <a
+                href="https://www.instagram.com/lostinspaceorg/"
+                target="_blank"
+                rel="noopener noreferrer"
                 data-ocid="footer.instagram.link"
                 aria-label="Instagram"
                 className="flex h-9 w-9 items-center justify-center rounded-lg border border-border/60 text-muted-foreground transition-all hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
               >
                 <SiInstagram className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                data-ocid="footer.discord.link"
-                aria-label="Discord"
+              </a>
+              <a
+                href="https://www.linkedin.com/company/lostinspaceorg"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-ocid="footer.linkedin.link"
+                aria-label="LinkedIn"
                 className="flex h-9 w-9 items-center justify-center rounded-lg border border-border/60 text-muted-foreground transition-all hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
               >
-                <SiDiscord className="h-4 w-4" />
-              </button>
+                <SiLinkedin className="h-4 w-4" />
+              </a>
             </div>
           </div>
         </div>
@@ -704,17 +723,30 @@ function Footer({ onApplyClick }: { onApplyClick: () => void }) {
           <p className="text-xs text-muted-foreground/50">
             © {year} Lost in Space. All rights reserved.
           </p>
-          <p className="text-xs text-muted-foreground/50">
-            Built with love using{" "}
-            <a
-              href={caffeineUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline transition-colors hover:text-muted-foreground"
+          <div className="flex items-center gap-4">
+            <p className="text-xs text-muted-foreground/50">
+              Built with love using{" "}
+              <a
+                href={caffeineUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline transition-colors hover:text-muted-foreground"
+              >
+                caffeine.ai
+              </a>
+            </p>
+            {/* Discreet admin link */}
+            <button
+              type="button"
+              onClick={() => {
+                window.location.hash = "#/admin";
+              }}
+              data-ocid="footer.admin.link"
+              className="text-xs text-muted-foreground/25 transition-colors hover:text-muted-foreground/50"
             >
-              caffeine.ai
-            </a>
-          </p>
+              Admin
+            </button>
+          </div>
         </div>
       </div>
     </footer>
@@ -733,47 +765,45 @@ function SectionDivider() {
 }
 
 // ─────────────────────────────────────────────
-// App Root
+// Public Site
 // ─────────────────────────────────────────────
-export default function App() {
-  const [modalOpen, setModalOpen] = useState(false);
-  const openModal = () => setModalOpen(true);
-  const closeModal = () => setModalOpen(false);
-
-  // Prevent body scroll when modal is open
-  useEffect(() => {
-    if (modalOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [modalOpen]);
-
+function PublicSite() {
   return (
     <div className="relative min-h-screen bg-background">
-      <Navigation onApplyClick={openModal} />
-
+      <Navigation />
       <main>
-        <HeroSection onApplyClick={openModal} />
+        <HeroSection />
         <SectionDivider />
         <AboutSection />
         <SectionDivider />
-        <ResearchCircleSection onApplyClick={openModal} />
+        <ResearchCircleSection />
         <SectionDivider />
         <HowItWorksSection />
         <SectionDivider />
         <ValuesSection />
         <SectionDivider />
-        <JoinSection onApplyClick={openModal} />
+        <JoinSection />
       </main>
-
-      <Footer onApplyClick={openModal} />
-
-      {/* Application modal */}
-      <ApplyModal isOpen={modalOpen} onClose={closeModal} />
+      <Footer />
     </div>
   );
+}
+
+// ─────────────────────────────────────────────
+// App Root — hash-based routing
+// ─────────────────────────────────────────────
+export default function App() {
+  const [hash, setHash] = useState(() => window.location.hash);
+
+  useEffect(() => {
+    const handler = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", handler);
+    return () => window.removeEventListener("hashchange", handler);
+  }, []);
+
+  if (hash === "#/admin") {
+    return <AdminDashboard />;
+  }
+
+  return <PublicSite />;
 }
